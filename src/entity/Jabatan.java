@@ -1,14 +1,18 @@
 package entity;
 
-public class Divisi {
-    private int idDivisi;
-    private String namaDivisi;
+public class Jabatan {
+    private int idJabatan;
+    private String namaJabatan;
+    private int levelJabatan;
 
-    public Divisi(int idDivisi, String namaDivisi) {
-        this.idDivisi = idDivisi;
-        this.namaDivisi = namaDivisi;
+    public Jabatan(int idJabatan, String namaJabatan, int levelJabatan) {
+        this.idJabatan = idJabatan;
+        this.namaJabatan = namaJabatan;
+        this.levelJabatan = levelJabatan;
     }
+
     // Getter dan Setter
-    public int getIdDivisi() { return idDivisi; }
-    public String getNamaDivisi() { return namaDivisi; }
+    public int getIdJabatan() { return idJabatan; }
+    public String getNamaJabatan() { return namaJabatan; }
+    public int getLevelJabatan() { return levelJabatan; }
 }

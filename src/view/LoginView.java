@@ -26,19 +26,28 @@ public class LoginView extends JFrame {
         setVisible(true);
     }
 
-    private void handleLogin(ActionEvent e) {
-        try {
-            String username = txtUsername.getText();
-            String password = new String(txtPassword.getPassword());
+   private void handleLogin(ActionEvent e) {
+    try {
+        String username = txtUsername.getText();
+        String password = new String(txtPassword.getPassword());
 
-            if (authService.login(username, password)) {
-                JOptionPane.showMessageDialog(this, "Login Berhasil!");
-                // Nanti kita arahkan ke menu utama
-            } else {
-                JOptionPane.showMessageDialog(this, "Login Gagal!");
-            }
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        if (authService.login(username, password)) {
+            JOptionPane.showMessageDialog(this, "Login Berhasil!");
+        
+            
+            // 1. BUAT INSTANCE TAMPILAN UTAMA
+            DashboardView dashboard = new DashboardView(); 
+            // 2. TAMPILKAN
+            dashboard.setVisible(true);
+            // 3. TUTUP JENDELA LOGIN
+            this.dispose(); 
+            
+        } else {
+            JOptionPane.showMessageDialog(this, "Login Gagal!");
         }
+    } catch (Exception ex) {
+        JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
     }
+}
+
 }
